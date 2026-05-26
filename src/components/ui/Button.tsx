@@ -8,6 +8,7 @@ interface ButtonProps {
   onClick?: () => void;
   className?: string;
   icon?: ReactNode;
+  download?: boolean | string;
 }
 
 export default function Button({
@@ -18,6 +19,7 @@ export default function Button({
   onClick,
   className = "",
   icon,
+  download,
 }: ButtonProps) {
   const baseStyles = "inline-flex items-center gap-2 font-mono font-medium transition-all duration-200 border";
   
@@ -40,7 +42,13 @@ export default function Button({
 
   if (href) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>
+      <a
+        href={href}
+        target={download ? undefined : "_blank"}
+        rel={download ? undefined : "noopener noreferrer"}
+        download={download}
+        className={classes}
+      >
         {icon}
         {children}
       </a>
