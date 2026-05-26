@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Download, GitBranch, Database, Cpu, Workflow, Activity } from "lucide-react";
+import { ArrowRight, ExternalLink, GitBranch, Database, Cpu, Workflow, Activity } from "lucide-react";
 import Button from "@/components/ui/Button";
 import StatusIndicator from "@/components/ui/StatusIndicator";
 
@@ -85,11 +85,10 @@ export default function HomeSection({ onNavigate }: HomeSectionProps) {
           <Button
             variant="secondary"
             size="lg"
-            href="/Resume.pdf"
-            download="Samved-Jain-Resume.pdf"
-            icon={<Download size={16} />}
+            href="/resume"
+            icon={<ExternalLink size={16} />}
           >
-            Download Resume
+            Open Resume
           </Button>
         </motion.div>
 

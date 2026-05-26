@@ -11,10 +11,8 @@ import {
   Cpu,
   BookOpen,
   Mail,
-  Download,
   Menu,
   X,
-  ExternalLink,
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
 import { SITE, NAV_ITEMS } from "@/lib/constants";
@@ -43,7 +41,7 @@ export default function Sidebar({ activeSection, onNavigate }: SidebarProps) {
     setMobileOpen(false);
   };
 
-  const NavContent = () => (
+  const renderNavContent = () => (
     <div className="flex flex-col h-full">
       {/* Branding */}
       <div className="p-6 border-b border-outline">
@@ -100,14 +98,6 @@ export default function Sidebar({ activeSection, onNavigate }: SidebarProps) {
 
       {/* Footer */}
       <div className="p-6 border-t border-outline">
-        <a
-          href={SITE.resumeUrl}
-          download
-          className="flex items-center justify-center gap-2 w-full py-2.5 bg-primary text-on-primary font-mono text-sm font-medium hover:bg-transparent hover:text-primary border border-primary transition-all duration-200 mb-4"
-        >
-          <Download size={14} />
-          Download Resume
-        </a>
         <div className="flex items-center gap-3">
           <a
             href={SITE.github}
@@ -153,7 +143,7 @@ export default function Sidebar({ activeSection, onNavigate }: SidebarProps) {
     <>
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex fixed top-0 left-0 w-[280px] h-screen bg-surface border-r border-outline flex-col z-50 overflow-y-auto">
-        <NavContent />
+        {renderNavContent()}
       </aside>
 
       {/* Mobile Header */}
@@ -188,7 +178,7 @@ export default function Sidebar({ activeSection, onNavigate }: SidebarProps) {
               transition={{ type: "tween", duration: 0.25 }}
               className="lg:hidden fixed top-0 left-0 w-[280px] h-screen bg-surface border-r border-outline z-50 overflow-y-auto"
             >
-              <NavContent />
+              {renderNavContent()}
             </motion.aside>
           </>
         )}
