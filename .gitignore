@@ -12,6 +12,7 @@
 
 # testing
 /coverage
+/Claude.md
 
 # next.js
 /.next/
